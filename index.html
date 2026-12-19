@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f2">
+    <meta name="description" content="Maqueta de Kaibot, un asistente de estudio, productividad y finanzas personales para estudiantes.">
+    <title>Kaibot · Tu compañero de estudio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- Radios y checkbox permiten cambiar de estado y abrir el contacto sin backend. -->
+    <input class="state-control" type="radio" name="screen" id="state-conversation" aria-label="Ver pantalla Conversación">
+    <input class="state-control" type="radio" name="screen" id="state-empty" aria-label="Ver pantalla Vacío" checked>
+    <input class="state-control" type="radio" name="screen" id="state-loading" aria-label="Ver pantalla Cargando">
+    <input class="state-control" type="radio" name="screen" id="state-response" aria-label="Ver pantalla Respuesta">
+    <input class="state-control" type="radio" name="screen" id="state-error" aria-label="Ver pantalla Error">
+    <input class="state-control" type="radio" name="screen" id="state-improvements" aria-label="Ver pantalla Mejoras">
+    <input class="state-control" type="checkbox" id="contact-toggle" aria-label="Mostrar información de contacto">
+
+    <div class="app">
+      <header class="app-header">
+        <div class="app-header__top">
+          <a class="brand" href="#inicio" aria-label="Kaibot, inicio">
+            <svg class="avatar avatar--header" viewBox="0 0 100 100" role="img" aria-label="Kaibot, robot búho sonriente">
+              <use href="#owl-base"></use>
+              <path class="avatar__mouth" d="M43 58 Q50 65 57 58"></path>
+              <path class="avatar__cheek" d="M26 54h5M69 54h5"></path>
+            </svg>
+            <span class="brand__copy">
+              <span class="brand__name">Kaibot</span>
+              <span class="brand__tagline">Tu compañero de estudio</span>
+            </span>
+          </a>
+          <button class="button button--person app-header__contact" type="button" data-contact-open aria-label="Hablar con una persona del equipo de Acompañamiento Estudiantil">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.2-4.1A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"></path></svg>
+            <span>Hablar con una persona</span>
+          </button>
+        </div>
+        <p class="app-header__intro">Un espacio tranquilo para estudiar, organizarte y cuidar tus finanzas.</p>
+        <nav class="state-nav" aria-label="Ver estado de Kaibot">
+          <span class="state-nav__label">Ver estado</span>
+          <div class="state-nav__tabs" aria-label="Pantallas de ejemplo">
+            <label class="state-nav__tab" for="state-conversation">Conversación</label>
+            <label class="state-nav__tab" for="state-empty">Vacío</label>
+            <label class="state-nav__tab" for="state-loading">Cargando</label>
+            <label class="state-nav__tab" for="state-response">Respuesta</label>
+            <label class="state-nav__tab" for="state-error">Error</label>
+            <label class="state-nav__tab" for="state-improvements">Mejoras</label>
+          </div>
+        </nav>
+      </header>
+
+      <main class="main" id="inicio">
+        <section class="chat-card" aria-label="Demostración de conversación con Kaibot">
+          <div class="screen screen--conversation" aria-label="Conversación de ejemplo" aria-live="polite">
+            <div class="message message--user">
+              <div class="message__bubble">
+                <span class="message__eyebrow">Tú</span>
+                <p>Tengo dos parciales la próxima semana y no sé cómo organizar mi tiempo.</p>
+              </div>
+              <span class="message__initials" aria-hidden="true">TÚ</span>
+            </div>
+            <div class="message message--bot">
+              <svg class="avatar avatar--message" viewBox="0 0 100 100" role="img" aria-label="Kaibot contento">
+                <use href="#owl-base"></use>
+                <path class="avatar__mouth" d="M42 57 Q50 69 58 57"></path>
+                <path class="avatar__cheek" d="M26 54h5M69 54h5"></path>
+              </svg>
+              <div class="message__bubble">
+                <span class="message__eyebrow">Kaibot</span>
+                <p>¡Vamos paso a paso! Prueba este plan flexible:</p>
+                <ol class="step-list">
+                  <li>Anota los temas de ambos parciales y marca los que te cuestan más.</li>
+                  <li>Reparte los temas en bloques de 25 minutos con descansos de 5 minutos.</li>
+                  <li>Al final del día, reserva 15 minutos para recordar lo estudiado sin mirar tus apuntes.</li>
+                </ol>
+                <p class="message__signoff">Ajusta los bloques a tu energía y a tus otras responsabilidades.</p>
+                <div class="source-card">
+                  <span class="source-card__label">Fuente · ejemplo</span>
+                  <a href="https://francescocirillo.com/pages/pomodoro-technique" target="_blank" rel="noreferrer">Técnica Pomodoro · Francesco Cirillo</a>
+                  <span class="source-card__note">Enlace de referencia para esta maqueta.</span>
+                </div>
+              </div>
+            </div>
+            <div class="message message--user">
+              <div class="message__bubble">
+                <span class="message__eyebrow">Tú</span>
+                <p>¿Y si trabajo por las tardes?</p>
+              </div>
+              <span class="message__initials" aria-hidden="true">TÚ</span>
+            </div>
+            <div class="message message--bot message--error">
+              <svg class="avatar avatar--message" viewBox="0 0 100 100" role="img" aria-label="Kaibot apenado">
+                <use href="#owl-base"></use>
+                <path class="avatar__brow" d="m35 40 7 2m23-2-7 2"></path>
+                <path class="avatar__mouth" d="M43 63 Q50 56 57 63"></path>
+                <path class="avatar__tear" d="M75 48c-4 5-5 7-5 9a5 5 0 0 0 10 0c0-2-1-4-5-9Z"></path>
+              </svg>
+              <div class="message__bubble">
+                <span class="message__eyebrow">Kaibot</span>
+                <p>No pude responder ahora. Intenta de nuevo.</p>
+                <div class="message__actions">
+                  <label class="button button--small button--primary" for="state-loading">Reintentar</label>
+                  <button class="button button--small button--quiet" type="button" data-contact-open>Hablar con una persona</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen screen--empty" aria-label="Estado vacío">
+            <svg class="avatar avatar--hero" viewBox="0 0 100 100" role="img" aria-label="Kaibot te saluda">
+              <use href="#owl-base"></use>
+              <path class="avatar__mouth" d="M43 58 Q50 65 57 58"></path>
+              <path class="avatar__cheek" d="M26 54h5M69 54h5"></path>
+              <path class="avatar__wave" d="M81 33q7-7 11 0m-9 5q5-4 8 0"></path>
+            </svg>
+            <p class="screen__eyebrow">¡Hola! Soy Kaibot</p>
+            <h1 class="screen__title">¿Qué te gustaría resolver hoy?</h1>
+            <p class="screen__description">Puedo ayudarte a pensar en un plan. Empecemos con una de estas ideas.</p>
+            <div class="suggestions" aria-label="Preguntas sugeridas">
+              <button class="suggestion" type="button" data-prompt="Organizar mi semana de parciales"><span aria-hidden="true">✦</span> Organizar mi semana de parciales</button>
+              <button class="suggestion" type="button" data-prompt="Cómo estudiar con Pomodoro"><span aria-hidden="true">◷</span> Cómo estudiar con Pomodoro</button>
+              <button class="suggestion" type="button" data-prompt="Armar un presupuesto mensual"><span aria-hidden="true">▤</span> Armar un presupuesto mensual</button>
+              <button class="suggestion" type="button" data-prompt="Crear un fondo de emergencia"><span aria-hidden="true">♡</span> Crear un fondo de emergencia</button>
+            </div>
+          </div>
+
+          <div class="screen screen--loading" aria-label="Kaibot está preparando una respuesta">
+            <div class="message message--user">
+              <div class="message__bubble">
+                <span class="message__eyebrow">Tú</span>
+                <p>¿Cómo puedo repasar varios temas sin saturarme?</p>
+              </div>
+              <span class="message__initials" aria-hidden="true">TÚ</span>
+            </div>
+            <div class="message message--bot">
+              <svg class="avatar avatar--message avatar--thinking" viewBox="0 0 100 100" role="img" aria-label="Kaibot pensando">
+                <use href="#owl-base"></use>
+                <path class="avatar__brow" d="m35 40 7 2m23-2-7 2"></path>
+                <path class="avatar__mouth" d="M46 60h8"></path>
+                <circle class="avatar__thought" cx="73" cy="33" r="3"></circle>
+                <circle class="avatar__thought" cx="81" cy="26" r="4"></circle>
+              </svg>
+              <div class="message__bubble">
+                <span class="message__eyebrow">Kaibot</span>
+                <p>Estoy pensando una respuesta para ti<span class="sr-only">…</span></p>
+                <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <p class="loading-note">Esto puede tomar unos segundos.</p>
+          </div>
+
+          <div class="screen screen--response" aria-label="Respuesta de ejemplo">
+            <div class="message message--user">
+              <div class="message__bubble">
+                <span class="message__eyebrow">Tú</span>
+                <p>¿Cómo empiezo a organizar mi semana de parciales?</p>
+              </div>
+              <span class="message__initials" aria-hidden="true">TÚ</span>
+            </div>
+            <div class="message message--bot">
+              <svg class="avatar avatar--message" viewBox="0 0 100 100" role="img" aria-label="Kaibot contento">
+                <use href="#owl-base"></use>
+                <path class="avatar__mouth" d="M42 57 Q50 69 58 57"></path>
+                <path class="avatar__cheek" d="M26 54h5M69 54h5"></path>
+              </svg>
+              <div class="message__bubble">
+                <span class="message__eyebrow">Kaibot</span>
+                <p>Un plan sencillo puede darte más claridad. Prueba estos pasos:</p>
+                <ol class="step-list">
+                  <li>Escribe fechas, materias y temas que entran en cada parcial.</li>
+                  <li>Divide cada tema en tareas pequeñas y estima cuánto tiempo necesitas.</li>
+                  <li>Reserva bloques de estudio y pausas; deja un espacio libre para imprevistos.</li>
+                  <li>Al terminar el día, revisa qué avanzaste y ajusta mañana sin culparte.</li>
+                </ol>
+                <div class="source-card">
+                  <span class="source-card__label">Fuente · ejemplo</span>
+                  <a href="https://francescocirillo.com/pages/pomodoro-technique" target="_blank" rel="noreferrer">Técnica Pomodoro · Francesco Cirillo</a>
+                  <span class="source-card__note">Referencia de ejemplo; contrasta la información importante.</span>
+                </div>
+                <div class="feedback" aria-label="Valorar respuesta">
+                  <span class="feedback__prompt">¿Te resultó útil?</span>
+                  <button class="button button--small button--outline" type="button" aria-label="Sí, esta respuesta fue útil">Útil <span aria-hidden="true">👍</span></button>
+                  <button class="button button--small button--outline" type="button" aria-label="No, esta respuesta no fue útil">No útil <span aria-hidden="true">👎</span></button>
+                  <button class="button button--small button--outline" type="button" aria-label="Copiar respuesta">Copiar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen screen--error" aria-label="Estado de error">
+            <div class="message message--user">
+              <div class="message__bubble">
+                <span class="message__eyebrow">Tú</span>
+                <p>¿Me ayudas a preparar un presupuesto mensual?</p>
+              </div>
+              <span class="message__initials" aria-hidden="true">TÚ</span>
+            </div>
+            <div class="message message--bot message--error">
+              <svg class="avatar avatar--message" viewBox="0 0 100 100" role="img" aria-label="Kaibot apenado">
+                <use href="#owl-base"></use>
+                <path class="avatar__brow" d="m35 40 7 2m23-2-7 2"></path>
+                <path class="avatar__mouth" d="M43 63 Q50 56 57 63"></path>
+                <path class="avatar__tear" d="M75 48c-4 5-5 7-5 9a5 5 0 0 0 10 0c0-2-1-4-5-9Z"></path>
+              </svg>
+              <div class="message__bubble">
+                <span class="message__eyebrow">Kaibot</span>
+                <p>No pude responder ahora. Intenta de nuevo.</p>
+                <div class="message__actions">
+                  <label class="button button--small button--primary" for="state-loading">Reintentar</label>
+                  <button class="button button--small button--quiet" type="button" data-contact-open>Hablar con una persona</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen screen--improvements" aria-label="Mejoras después de probar con otro equipo">
+            <div class="improvements__heading">
+              <span class="screen__eyebrow">Pruebas y aprendizajes</span>
+              <h1 class="screen__title">Lo que corregimos después de probar con otro equipo</h1>
+              <p class="improvements__meta"><strong>Equipo:</strong> <span contenteditable="true" aria-label="Nombre editable del equipo">Equipo de prueba</span><span aria-hidden="true"> · </span><strong>Fecha:</strong> <time contenteditable="true" aria-label="Fecha editable" datetime="2026-12-17">17/12/2026</time></p>
+            </div>
+            <div class="table-wrap">
+              <table class="improvements__table">
+                <thead>
+                  <tr>
+                    <th scope="col">Lo que observó el otro equipo</th>
+                    <th scope="col">Qué cambiamos</th>
+                    <th scope="col">Resultado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>[reemplazar con datos reales] El aviso de límites pasaba desapercibido.</td>
+                    <td>[reemplazar con datos reales] Aumentamos el contraste y lo acercamos al campo.</td>
+                    <td>[reemplazar con datos reales] Se identificó más rápido.</td>
+                  </tr>
+                  <tr>
+                    <td>[reemplazar con datos reales] No quedaba claro cómo pedir apoyo humano.</td>
+                    <td>[reemplazar con datos reales] Añadimos contacto visible y horario de atención.</td>
+                    <td>[reemplazar con datos reales] La ruta de ayuda quedó más clara.</td>
+                  </tr>
+                  <tr>
+                    <td>[reemplazar con datos reales] La respuesta parecía demasiado extensa.</td>
+                    <td>[reemplazar con datos reales] Organizamos la orientación en pasos breves.</td>
+                    <td>[reemplazar con datos reales] Fue más fácil de recorrer.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="improvements__hint">Haz clic en el equipo o la fecha para reemplazar esos datos de ejemplo.</p>
+          </div>
+
+          <div class="composer">
+            <p class="disclaimer">
+              Kaibot da consejos generales de estudio, tiempo y finanzas personales. NO es un asesor financiero, no reemplaza a un docente ni a un profesional de salud, no hace tus tareas por ti y puede equivocarse. Verifica la información importante.
+            </p>
+            <form class="composer__form" action="#">
+              <label class="sr-only" for="question">Escribe tu pregunta</label>
+              <input class="composer__input" id="question" type="text" placeholder="Escribe tu pregunta..." autocomplete="off">
+              <button class="button button--send" type="submit" aria-label="Enviar pregunta">
+                <span>Enviar</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4.5 14-2.5-6.5L5 12Z"></path><path d="m12 12 7-7"></path></svg>
+              </button>
+            </form>
+            <p class="composer__note">Tus mensajes se envían a un servicio de IA para generar la respuesta. No compartas datos personales ni bancarios.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Hecho para acompañar, no para reemplazar tu criterio.</span>
+        <span class="app-footer__dot" aria-hidden="true"></span>
+        <span>Proyecto universitario</span>
+      </footer>
+    </div>
+
+    <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+      <button class="contact-modal__backdrop" type="button" data-contact-close aria-label="Cerrar ventana de contacto"></button>
+      <section class="contact-modal__card">
+        <button class="contact-modal__close" type="button" data-contact-close aria-label="Cerrar">×</button>
+        <span class="contact-modal__icon" aria-hidden="true">♡</span>
+        <p class="screen__eyebrow">Apoyo humano</p>
+        <h2 id="contact-title">Estamos para acompañarte</h2>
+        <p>Te conectará con el equipo de Acompañamiento Estudiantil · Responde en horario de oficina · <a href="mailto:correo@universidad.edu">correo@universidad.edu</a></p>
+        <div class="contact-modal__hours">
+          <strong>Horario de ejemplo</strong>
+          <span>Lunes a viernes · 9:00 a 17:00</span>
+        </div>
+        <button class="button button--primary contact-modal__done" type="button" data-contact-close>Entendido</button>
+      </section>
+    </div>
+
+    <!-- Piezas base del avatar original, reutilizadas por cada expresión inline. -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <symbol id="owl-base" viewBox="0 0 100 100">
+        <path class="avatar__cap" d="M29 24h42v8H29zM36 15h28v9H36zM46 9h8v6h-8z"></path>
+        <path class="avatar__body" d="M18 45c0-19 14-31 32-31s32 12 32 31v27c0 11-9 19-20 19H38c-11 0-20-8-20-19V45Z"></path>
+        <path class="avatar__face" d="M25 47c0-14 11-23 25-23s25 9 25 23v12c0 11-11 18-25 18S25 70 25 59V47Z"></path>
+        <circle class="avatar__eye" cx="39" cy="49" r="4"></circle>
+        <circle class="avatar__eye" cx="61" cy="49" r="4"></circle>
+        <path class="avatar__beak" d="m46 55 4 5 4-5Z"></path>
+        <path class="avatar__wing" d="M19 54c-8 1-11 7-10 15 1 6 5 9 11 8Zm62 0c8 1 11 7 10 15-1 6-5 9-11 8Z"></path>
+        <path class="avatar__book" d="M33 78h34v10H33zM50 79v9"></path>
+      </symbol>
+    </svg>
+    <script src="chat.js" defer></script>
+  </body>
+</html>
