@@ -4,18 +4,26 @@ Asistente de estudio, organización del tiempo y finanzas personales básicas pa
 
 ## Ejecutar localmente
 
+Abre una terminal en la carpeta `kaibot/` (donde está `server.js`) y ejecuta:
+
 ```bash
 npm install
 cp .env.example .env
 ```
 
-Completa `OPENROUTER_API_KEY` dentro de `.env` y ejecuta:
+En Windows PowerShell, usa `Copy-Item .env.example .env` en lugar de `cp`.
+
+Abre el archivo `.env` en el editor y reemplaza el valor vacío de `OPENROUTER_API_KEY` por tu clave de OpenRouter. No pegues la clave en `README.md`, `index.html` ni `chat.js`, y no la subas a GitHub.
+
+Después, inicia el servidor:
 
 ```bash
 npm start
 ```
 
-Abre `http://localhost:3000`. El archivo `.env` no se incluye en Git ni en el ZIP.
+Abre `http://localhost:3000` en el navegador y envía una pregunta. El archivo `.env` no se incluye en Git ni en el ZIP.
+
+Si aparece el aviso `Falta OPENROUTER_API_KEY`, confirma que el archivo se llama exactamente `.env` y está junto a `server.js`; después detén y vuelve a iniciar `npm start`. Si aparece un error `401`, revisa que la clave de OpenRouter sea válida.
 
 ## Funciones y decisiones responsables
 
